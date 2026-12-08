@@ -1,0 +1,19 @@
+{
+  "name": "Meu Bilhete · saldo do Bilhete Único",
+  "short_name": "Meu Bilhete",
+  "description": "Acompanhe no celular o saldo do seu Bilhete Único de São Paulo.",
+  "lang": "pt-BR",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3f2ed",
+  "theme_color": "#0f5f58",
+  "categories": ["travel", "finance", "utilities"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

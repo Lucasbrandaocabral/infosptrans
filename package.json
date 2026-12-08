@@ -1,0 +1,15 @@
+{
+  "name": "meu-bilhete",
+  "version": "1.0.0",
+  "description": "Controle do saldo do Bilhete Único de São Paulo no celular (PWA).",
+  "private": true,
+  "type": "module",
+  "author": "Lucasbrandaocabral",
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

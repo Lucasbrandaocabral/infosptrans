@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Meu Bilhete · saldo do Bilhete Único</title>
+  <meta name="description" content="Acompanhe no celular o saldo do seu Bilhete Único de São Paulo: viagens, integrações e recargas.">
+  <meta name="theme-color" content="#0f5f58" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111416" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Meu Bilhete">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/app.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="topo">
+    <h1 class="topo-titulo">Meu Bilhete</h1>
+    <p class="topo-sub">Saldo do Bilhete Único · SP</p>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+    <noscript><p class="vazio">Ative o JavaScript para usar o app.</p></noscript>
+  </main>
+
+  <nav class="abas" aria-label="Seções" hidden>
+    <button type="button" class="aba" data-acao="ir" data-aba="inicio">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h13V9.5"/></svg>
+      <span>Início</span>
+    </button>
+    <button type="button" class="aba" data-acao="ir" data-aba="historico">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+      <span>Histórico</span>
+    </button>
+    <button type="button" class="aba" data-acao="ir" data-aba="cartoes">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12.5" rx="2.5"/><path d="M3 10.5h18M7 15h4"/></svg>
+      <span>Cartões</span>
+    </button>
+    <button type="button" class="aba" data-acao="ir" data-aba="ajustes">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+      <span>Ajustes</span>
+    </button>
+  </nav>
+
+  <dialog id="dialogo" aria-labelledby="dialogo-titulo"></dialog>
+
+  <div id="aviso" class="aviso" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
