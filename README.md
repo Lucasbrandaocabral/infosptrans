@@ -4,8 +4,10 @@ App para celular que mostra quanto crédito tem no seu Bilhete Único. Você cad
 a cada viagem, toca em **Ônibus** ou **Metrô / Trem**. O app desconta a passagem seguindo as regras de integração
 de São Paulo e mostra o saldo, quantas viagens ainda dá para fazer e quando a integração acaba.
 
-Funciona em Android e iPhone, direto do navegador. Dá para instalar na tela inicial como um app, e ele funciona
-sem internet.
+Tem duas formas de usar, e as duas funcionam sem internet:
+
+- **Android:** baixe o APK na página de [versões (Releases)](https://github.com/Lucasbrandaocabral/infosptrans/releases).
+- **iPhone e qualquer celular:** abra a versão web e adicione à tela inicial.
 
 ## O que o app faz
 
@@ -32,27 +34,68 @@ conseguem ler o chip: os validadores, os terminais de autoatendimento e os apps 
 Por isso o app calcula o saldo a partir das viagens e recargas que você registra. Sempre que passar na catraca,
 o visor do validador mostra o saldo oficial. Se estiver diferente do app, toque em **Corrigir saldo**.
 
-## Como instalar no celular
+## Baixar e instalar
 
-Depois de publicar o app (veja abaixo), abra o endereço no celular:
+### Android (APK)
 
-- **Android (Chrome):** toque no menu **⋮** e depois em **Instalar app** ou **Adicionar à tela inicial**.
+1. Abra a página de [versões (Releases)](https://github.com/Lucasbrandaocabral/infosptrans/releases) no celular.
+2. Na versão mais recente, em **Assets**, toque no arquivo `meu-bilhete-vX.Y.Z.apk`.
+3. Abra o arquivo baixado. Se o Android pedir, permita instalar apps desta fonte.
+
+Para atualizar, instale o APK da versão nova por cima da antiga. Os dados continuam no celular.
+
+### iPhone e versão web
+
+Abra `https://lucasbrandaocabral.github.io/infosptrans/` no celular:
+
 - **iPhone (Safari):** toque em **Compartilhar** e depois em **Adicionar à Tela de Início**.
+- **Android (Chrome):** toque no menu **⋮** e depois em **Instalar app**.
 
-## Publicar no GitHub Pages (grátis)
+Para a versão web ficar no ar, ligue o GitHub Pages uma vez: em **Settings → Pages**, escolha
+**Deploy from a branch**, a branch onde está o app (por exemplo `main`) e a pasta `/ (root)`, e clique em **Save**.
 
-1. No GitHub, abra o repositório e vá em **Settings → Pages**.
-2. Em **Build and deployment**, escolha **Source: Deploy from a branch**.
-3. Escolha a branch `main` e a pasta `/ (root)` e clique em **Save**.
-4. Em um ou dois minutos o app estará em `https://lucasbrandaocabral.github.io/infosptrans/`.
+## Publicar uma nova versão
+
+Cada versão fica separada na página de Releases, com o seu próprio APK para baixar.
+
+1. Envie as mudanças para o GitHub e atualize o [CHANGELOG.md](CHANGELOG.md).
+2. No GitHub, abra **Releases → Draft a new release**.
+3. Em **Choose a tag**, digite o número da versão nova, como `v1.1.0`, e escolha **Create new tag**.
+   Use sempre o formato `vX.Y.Z` e um número maior que o da versão anterior.
+4. Escreva o que mudou e toque em **Publish release**.
+
+Em alguns minutos o GitHub Actions gera o APK assinado e anexa na release, junto com as instruções de instalação.
+O andamento aparece na aba **Actions**, no fluxo **Publicar versão**.
+
+### Chave de assinatura (configurar uma vez)
+
+O Android só aceita instalar uma versão nova por cima da antiga se as duas forem assinadas com a mesma chave. A
+chave fica guardada como segredo do repositório e nunca vai para o código:
+
+1. Em **Settings → Secrets and variables → Actions**, toque em **New repository secret**.
+2. Nome: `ANDROID_KEYSTORE_BASE64`. Valor: todo o texto do arquivo da chave.
+3. Toque em **Add secret**.
+
+Guarde o arquivo da chave em um lugar seguro, como seu Google Drive. Se ele se perder, as próximas versões
+precisarão de uma chave nova, e aí será preciso desinstalar o app antes de instalar. Nesse caso, exporte uma cópia
+de segurança antes, em **Ajustes**.
 
 ## Rodar no computador
 
-O app é só HTML, CSS e JavaScript, sem etapa de build. Sirva a pasta com qualquer servidor estático:
+A versão web é só HTML, CSS e JavaScript, sem etapa de build. Sirva a pasta com qualquer servidor estático:
 
 ```bash
 python3 -m http.server 8080
 # abra http://localhost:8080
+```
+
+O APK é gerado com [Capacitor](https://capacitorjs.com/), que coloca a versão web dentro de um app Android. Para
+gerar no computador, é preciso Node.js 24, Java 21 e o Android SDK:
+
+```bash
+npm ci
+npm run android:sync          # copia o app para www/ e atualiza o projeto android/
+cd android && ./gradlew assembleDebug
 ```
 
 ## Testes
@@ -87,16 +130,20 @@ js/tarifas.js         regras de cobrança e integração
 js/bilhete.js         viagens, recargas, correções e desfazer
 js/armazenamento.js   dados salvos no celular e cópia de segurança
 js/dinheiro.js        formatação e leitura de valores em reais
-sw.js                 funcionamento offline
-manifest.webmanifest  instalação como app
+sw.js                 funcionamento offline da versão web
+manifest.webmanifest  instalação da versão web como app
 tests/                testes automatizados
+android/              projeto Android que gera o APK
+capacitor.config.json configuração do app Android
+scripts/build-web.mjs copia o app para www/ antes de gerar o APK
+.github/workflows/    testes automáticos e publicação das versões
 ```
 
-Ao alterar arquivos do app, aumente `VERSAO` em `sw.js` para que os celulares baixem a versão nova.
+Ao alterar arquivos do app, aumente `VERSAO` em `sw.js` para que a versão web seja atualizada nos celulares.
 
 ## Privacidade
 
-Os dados ficam só no celular, no armazenamento local do navegador. Nada é enviado para servidor algum.
+Os dados ficam só no celular, no armazenamento local do app ou do navegador. Nada é enviado para servidor algum.
 
 ## Aviso
 

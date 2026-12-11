@@ -1,15 +1,26 @@
 {
   "name": "meu-bilhete",
   "version": "1.0.0",
-  "description": "Controle do saldo do Bilhete Único de São Paulo no celular (PWA).",
+  "description": "Controle do saldo do Bilhete Único de São Paulo no celular (web e Android).",
   "private": true,
   "type": "module",
   "author": "Lucasbrandaocabral",
   "scripts": {
     "start": "python3 -m http.server 8080",
-    "test": "node --test"
+    "test": "node --test",
+    "build:web": "node scripts/build-web.mjs",
+    "android:sync": "node scripts/build-web.mjs && cap sync android"
   },
   "engines": {
     "node": ">=18"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/core": "^9.1.1",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/share": "^9.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.1.1"
   }
 }

@@ -1,6 +1,6 @@
 // Deixa o app funcionando sem internet.
 // Ao mudar qualquer arquivo do app, aumente a versão para os celulares baixarem a nova.
-const VERSAO = 'meu-bilhete-v1';
+const VERSAO = 'meu-bilhete-v2';
 
 const ARQUIVOS = [
   './',

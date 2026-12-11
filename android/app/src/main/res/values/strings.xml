@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Meu Bilhete</string>
+    <string name="title_activity_main">Meu Bilhete</string>
+    <string name="package_name">io.github.lucasbrandaocabral.meubilhete</string>
+    <string name="custom_url_scheme">io.github.lucasbrandaocabral.meubilhete</string>
+</resources>

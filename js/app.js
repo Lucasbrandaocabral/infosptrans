@@ -6,6 +6,9 @@ import { CATEGORIAS, MODOS, descreverJanela, viagensPossiveis } from './tarifas.
 let estado = carregar();
 let abaAtual = 'inicio';
 
+// Verdadeiro quando o app roda instalado pelo APK do Android.
+const ehAppNativo = Boolean(window.Capacitor?.isNativePlatform?.());
+
 const conteudo = document.getElementById('conteudo');
 const abas = document.querySelector('.abas');
 const dialogo = document.getElementById('dialogo');
@@ -578,8 +581,37 @@ function desfazer(id) {
   }
 }
 
+// No app instalado pelo APK o navegador embutido não baixa arquivos,
+// então a cópia é gravada e compartilhada pelos recursos nativos do Android.
+async function exportarNoApp(nome, texto) {
+  const { uri } = await window.Capacitor.nativePromise('Filesystem', 'writeFile', {
+    path: nome,
+    data: texto,
+    directory: 'CACHE',
+    encoding: 'utf8',
+  });
+  try {
+    await window.Capacitor.nativePromise('Share', 'share', {
+      title: 'Cópia do Meu Bilhete',
+      dialogTitle: 'Salvar cópia do Meu Bilhete',
+      files: [uri],
+    });
+  } catch (erro) {
+    if (/cancel/i.test(erro?.message ?? '')) return;
+    throw erro;
+  }
+}
+
 async function exportar() {
   const nome = `meu-bilhete-${new Date().toISOString().slice(0, 10)}.json`;
+  if (ehAppNativo) {
+    try {
+      await exportarNoApp(nome, paraBackup(estado));
+    } catch (erro) {
+      avisar(`Não foi possível exportar a cópia: ${erro?.message ?? erro}`);
+    }
+    return;
+  }
   const arquivo = new File([paraBackup(estado)], nome, { type: 'application/json' });
   if (navigator.canShare?.({ files: [arquivo] })) {
     try {
@@ -598,7 +630,8 @@ async function exportar() {
 }
 
 function importar() {
-  const entrada = Object.assign(document.createElement('input'), { type: 'file', accept: 'application/json,.json' });
+  const entrada = Object.assign(document.createElement('input'), { type: 'file' });
+  if (!ehAppNativo) entrada.accept = 'application/json,.json';
   entrada.addEventListener('change', async () => {
     const arquivo = entrada.files?.[0];
     if (!arquivo) return;
@@ -764,7 +797,8 @@ document.addEventListener('visibilitychange', () => {
   if (!dialogo.open) render();
 });
 
-if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+// No APK os arquivos já estão no aparelho; o service worker só serve à versão web.
+if (!ehAppNativo && 'serviceWorker' in navigator && location.protocol.startsWith('http')) {
   window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 }
 
